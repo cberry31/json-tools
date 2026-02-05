@@ -1,0 +1,46 @@
+[build-system]
+requires = ["uv_build >= 0.9.28, <0.10.0"]
+build-backend = "uv_build"
+
+[project]
+name = "json_tools"
+version = "0.0.1"
+authors = [
+  { name="Colton Berry"},
+]
+description = "Converts a json file to a csv file"
+readme = "README.md"
+requires-python = ">=3.13"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+license = "MIT"
+license-files = ["LICEN[CS]E*"]
+dependencies = [
+    "typer>=0.21.1"
+]
+
+[project.scripts]
+json-tools = "json_tools.cli:app"
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ruff.lint]
+select = ["D", "F"]
+ignore = ["D100","D104"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["D"]
+
+[tool.ty.environment]
+root = ["./"]
+
