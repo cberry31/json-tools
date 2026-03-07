@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.scripts]
-json-tools = "json_tools.cli:app"
+pyjtools = "pyjtools.cli:app"
 
 [tool.ruff]
 line-length = 120
