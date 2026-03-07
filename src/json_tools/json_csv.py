@@ -6,12 +6,13 @@ import os
 class JsonCSV:
     """A class to interact between a JSON and CSV file."""
 
-    def convert_json_to_csv(self, json_path: str, csv_path: str):
+    def convert_json_to_csv(self, json_path: str, csv_path: str, key: str | None = None):
         """Converts a json file from path to a csv file.
 
         Args:
             json_path (str): The path to the JSON file
             csv_path (str): The path that we are storing the CSV file
+            key (str | None): The key in the json object with te data we are storing in the CSV
         """
         if not os.path.exists(json_path):
             raise FileNotFoundError(f"{json_path} not found")
@@ -20,10 +21,14 @@ class JsonCSV:
             with open(csv_path, "w", encoding="utf-8", newline="") as csv_file:
                 try:
                     json_obj = json.load(json_file)
+                    if key and key != "":
+                        json_obj = json_obj[key]
                 except json.JSONDecodeError as e:
                     doc = e.doc
                     pos = e.pos
                     raise json.JSONDecodeError("Failed to decode provided JSON File to JSON Object", doc, pos)
+                except KeyError:
+                    raise KeyError(f"{key} is not a valid key inside the JSON File")
                 headers = json_obj[0].keys()
                 writer = csv.DictWriter(csv_file, fieldnames=headers, extrasaction="ignore")
                 writer.writeheader()
